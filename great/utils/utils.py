@@ -9,6 +9,7 @@ from great.utils.constants import FINAL_MODEL_PATH, MODEL_PATH
 
 from ..dataset.dataset import GREATRLDataset, GREATTSPDataset
 from ..models.cvrp_model import GREATRL_CVRP
+from ..models.ecvrp_model import GREATRL_ECVRP
 from ..models.great import GREAT
 from ..models.op_model import GREATRL_OP
 from ..models.tsp_model import GREATRL_TSP
@@ -73,13 +74,20 @@ def set_hyperparams(cfg):
             params["matnet"] and params["pointerformer"]
         ), "Pointerformer and Matnet cannot be used at the same time"
 
+    
     if "pointerformer" in params:
-        assert (
-            params["data_distribution"] == "EUC"
-        ), "Pointerformer is only compatible with EUC distribution"
+        if params["pointerformer"]:
+            assert (
+                params["data_distribution"] == "EUC"
+            ), "Pointerformer is only compatible with EUC distribution"
     else:
         params["pointerformer"] = False
     params["criterion"] = criterion
+
+    if params["problem"] == "ECVRP":
+        assert params["data_distribution"] == "SF"
+    if params["data_distribution"] == "SF":
+        assert params["problem"] == "ECVRP"
 
     # is the data asymmetric?
     if (
@@ -170,6 +178,20 @@ def get_model(params):
                 xasy=params["data_distribution"] in ["XASY", "MIX"],
                 pointerformer=params["pointerformer"],
             )
+        elif params["problem"] == "ECVRP":
+            model = GREATRL_ECVRP(
+                initial_dim=6
+                + 3,  # three additional compared to CVRP which is one-hot encoding of depot, charger, customer
+                hidden_dim=params["hidden_dim"],
+                heads=params["heads"],
+                num_layers=params["num_layers"],
+                num_nodes=params["instance_size"],
+                group_size=params["instance_size"],
+                final_node_layer=params["final_node_layer"],
+                nodeless=params["nodeless"],
+                asymmetric=params["asymmetric"],
+                matnet=params["matnet"],
+            )
         else:
             raise NotImplementedError("Unknown problem " + str(params["problem"]))
     else:
@@ -190,6 +212,7 @@ def get_valdataset(params):
             problem=params["problem"],
             instance_size=params["instance_size"],
             seed=9999,
+            set_type="val",
         )
     elif params["task"] in ["tour", "cost"]:
         assert (
@@ -224,6 +247,7 @@ def get_traindataset(
             seed=dataset_seed,
             save_processed_data=save_processed_data,
             save_raw_data=save_raw_data,
+            set_type="train",
         )
     elif params["task"] in ["tour", "cost"]:
         assert (

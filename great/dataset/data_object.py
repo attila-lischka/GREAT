@@ -225,7 +225,6 @@ def get_asymmetric_data_object(
         edge_dists = edge_dists[
             :, :, 0
         ]  # by our convention, the first entry is always the actual distance
-
     edge_dists = np.array(
         edge_dists
     )  # for some reason, if we do not do this, we sometimes run into an "ValueError: assignment destination is read-only" later
@@ -236,9 +235,15 @@ def get_asymmetric_data_object(
 
     n = len(edge_dists)
     if coordinates is not None:
+        if coordinates.ndim == 1:
+            node_names = True
+        else:
+            node_names = False
         x = torch.tensor(
             coordinates,
-            dtype=torch.float32,  # save for Pointerformer model
+            dtype=torch.int64
+            if node_names
+            else torch.float32,  # save for Pointerformer model
         )
     else:
         x = torch.arange(0, n).float()
@@ -290,8 +295,13 @@ def get_asymmetric_data_object(
     args_dict["edge_index"] = torch.tensor(edges)
 
     if instance_features is not None:
-        args_dict["instance_feature"] = torch.tensor(
-            instance_features, dtype=torch.float32
-        )
+        if not isinstance(instance_features, float) and len(instance_features) > 1:
+            args_dict["instance_feature"] = torch.tensor(
+                instance_features, dtype=torch.float32
+            ).unsqueeze(0)
+        else:
+            args_dict["instance_feature"] = torch.tensor(
+                instance_features, dtype=torch.float32
+            )
 
     return Data(x=x, num_nodes=n, **args_dict)

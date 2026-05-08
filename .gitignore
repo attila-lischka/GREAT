@@ -10,6 +10,11 @@ great/dataset/data/ALL_atsp/*
 great/dataset/data/ALL_tsp/*
 great/dataset/data/ALL_VRP/*
 great/dataset/data/ALL_OP/*
+great/dataset/data/*.tsv
+great/dataset/data/*.tif
+great/dataset/data/*.json
+great/dataset/data/*.npz
+great/dataset/data/*.graphml
 models/*.ckpt
 outputs/
 testing.py
@@ -18,3 +23,6 @@ tsp.py
 zero_shot_gen_RL.py
 tsp_EUC.py
 great/utils/tmp/*
+sensitive_constants.py
+energy_estimation.py
+cache/
