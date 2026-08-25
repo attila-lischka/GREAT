@@ -7,6 +7,7 @@ from great.utils.constants import FINAL_MODEL_PATH
 
 
 def get_val_losses_from_file(filename):
+    print(filename)
     with open(filename, "r") as file:
         lines = file.readlines()
         line = lines[-1]
@@ -15,6 +16,9 @@ def get_val_losses_from_file(filename):
         line = [
             re.sub(r"[^\d.]", "", s) for s in line
         ]  # remove everything that is not a number
+
+        if len(line) <= 1:
+            return None
         line = [float(x) for x in line]
 
     return line
@@ -57,10 +61,14 @@ if __name__ == "__main__":
     files = [f for f in files if "solution.txt" not in f]  # remove the solution files
     files = [f for f in files if "test_concorde" not in f]  # remove the solution files
     files = [f for f in files if "_heuristic.txt" not in f]  # remove the solution files
+    files = [f for f in files if "toursALNS" not in f]  # remove the solution files
 
     losses = list()
     for f in files:
-        losses.append((f, get_val_losses_from_file(f)))
+        elem = (f, get_val_losses_from_file(f))
+        if elem[1] is None:
+            continue
+        losses.append(elem)
 
     for f, line in losses:
         visualize_loss(f, line)

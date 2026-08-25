@@ -388,6 +388,7 @@ def get_all_trained_models_configs():
     files = [f for f in files if "solution.txt" not in f]  # remove the solution files
     files = [f for f in files if "test_concorde" not in f]  # remove the solution files
     files = [f for f in files if "_heuristic.txt" not in f]  # remove the solution files
+    files = [f for f in files if "_toursALNS_" not in f]  # remove the solution files
 
     configs = list()
     for f in files:

@@ -1,0 +1,123 @@
+{
+  "created": "2026-08-18 13:56:03",
+  "num_instances": 100,
+  "instance_size": 100,
+  "vehicle_capacity": 50.0,
+  "seed": 424242,
+  "charger_node_pool": "test",
+  "usable_osm_stations": 30,
+  "osm_charger_nodes": [
+    65332964,
+    1711296502,
+    258757450,
+    4062775036,
+    65287905,
+    11268318786,
+    65333395,
+    65299879,
+    65288304,
+    6392167820,
+    65365910,
+    65308767,
+    65294603,
+    9684849385,
+    4022924680,
+    65317723,
+    65325041,
+    65327150,
+    9691602764,
+    263991315,
+    258760437,
+    295224575,
+    65288554,
+    65328366,
+    65303174,
+    7966872782,
+    330657227,
+    2434149928,
+    2638978411,
+    100652127
+  ],
+  "conditions": {
+    "b15_d0_OSM3": {
+      "n_charge": 3,
+      "fingerprint": "e8e8da50",
+      "file": "inst_b15_d0_OSM3.npz"
+    },
+    "b15_d0_OSM5": {
+      "n_charge": 5,
+      "fingerprint": "8b000d58",
+      "file": "inst_b15_d0_OSM5.npz"
+    },
+    "b15_d0_OSM10": {
+      "n_charge": 10,
+      "fingerprint": "c87d5e78",
+      "file": "inst_b15_d0_OSM10.npz"
+    },
+    "b15_d0_POP5": {
+      "n_charge": 5,
+      "fingerprint": "4f8829b9",
+      "file": "inst_b15_d0_POP5.npz"
+    },
+    "b15_d20_OSM3": {
+      "n_charge": 3,
+      "fingerprint": "ef39fba4",
+      "file": "inst_b15_d20_OSM3.npz"
+    },
+    "b15_d20_OSM5": {
+      "n_charge": 5,
+      "fingerprint": "4e322b1f",
+      "file": "inst_b15_d20_OSM5.npz"
+    },
+    "b15_d20_OSM10": {
+      "n_charge": 10,
+      "fingerprint": "5f9a9b96",
+      "file": "inst_b15_d20_OSM10.npz"
+    },
+    "b15_d20_POP5": {
+      "n_charge": 5,
+      "fingerprint": "1d481a27",
+      "file": "inst_b15_d20_POP5.npz"
+    },
+    "b40_d0_OSM3": {
+      "n_charge": 3,
+      "fingerprint": "df954e10",
+      "file": "inst_b40_d0_OSM3.npz"
+    },
+    "b40_d0_OSM5": {
+      "n_charge": 5,
+      "fingerprint": "c14d116f",
+      "file": "inst_b40_d0_OSM5.npz"
+    },
+    "b40_d0_OSM10": {
+      "n_charge": 10,
+      "fingerprint": "7098f06b",
+      "file": "inst_b40_d0_OSM10.npz"
+    },
+    "b40_d0_POP5": {
+      "n_charge": 5,
+      "fingerprint": "913c7573",
+      "file": "inst_b40_d0_POP5.npz"
+    },
+    "b40_d20_OSM3": {
+      "n_charge": 3,
+      "fingerprint": "7d85a3f5",
+      "file": "inst_b40_d20_OSM3.npz"
+    },
+    "b40_d20_OSM5": {
+      "n_charge": 5,
+      "fingerprint": "10aaf957",
+      "file": "inst_b40_d20_OSM5.npz"
+    },
+    "b40_d20_OSM10": {
+      "n_charge": 10,
+      "fingerprint": "471aadc1",
+      "file": "inst_b40_d20_OSM10.npz"
+    },
+    "b40_d20_POP5": {
+      "n_charge": 5,
+      "fingerprint": "53587c30",
+      "file": "inst_b40_d20_POP5.npz"
+    }
+  }
+}

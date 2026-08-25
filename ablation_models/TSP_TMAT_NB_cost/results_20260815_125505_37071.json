@@ -1,0 +1,141 @@
+{
+  "run_id": "20260815_125505_37071",
+  "distribution": "TMAT",
+  "instance_size": 100,
+  "eval_size": 10000,
+  "eval_aug": [
+    1,
+    8,
+    32
+  ],
+  "ablation_feature_mode": "cost",
+  "ablation_variant": "NB",
+  "rows": [
+    {
+      "label": "MatNet",
+      "input_desc": "$c_{ij}$ only",
+      "initial_dim": 1,
+      "timestamp": "20250515_102712_2103509",
+      "checkpoint": "/Users/lischka/Documents/Code/GREAT/great/utils/../../final_models/TSP_RL/model_20250515_102712_2103509_399.ckpt",
+      "results": {
+        "x1": {
+          "augmentation_factor": 1,
+          "reported_as": "x1",
+          "mean_tour_length": 11.498355127884968,
+          "n_instances": 10000,
+          "seconds": 26.505382537841797,
+          "tours_from": "cache",
+          "mean_gurobi_length": 10.692389187812582,
+          "gap_percent": 7.537753498451449,
+          "mean_per_instance_gap_percent": 7.558045047759486
+        },
+        "x8": {
+          "augmentation_factor": 8,
+          "reported_as": "x9",
+          "mean_tour_length": 11.256947991475714,
+          "n_instances": 10000,
+          "seconds": 228.54510927200317,
+          "tours_from": "cache",
+          "mean_gurobi_length": 10.692389187812582,
+          "gap_percent": 5.280006121612457,
+          "mean_per_instance_gap_percent": 5.2936114683050155
+        },
+        "x32": {
+          "augmentation_factor": 32,
+          "reported_as": "x33",
+          "mean_tour_length": 11.162490335566165,
+          "n_instances": 10000,
+          "seconds": 812.043244600296,
+          "tours_from": "cache",
+          "mean_gurobi_length": 10.692389187812582,
+          "gap_percent": 4.396595929087721,
+          "mean_per_instance_gap_percent": 4.40680657653148
+        }
+      }
+    },
+    {
+      "label": "GREAT NB",
+      "input_desc": "$c_{ij}$ + 4 engineered",
+      "initial_dim": 5,
+      "timestamp": "20250501_222748_357396",
+      "checkpoint": "/Users/lischka/Documents/Code/GREAT/great/utils/../../final_models/TSP_RL/model_20250501_222748_357396_374.ckpt",
+      "results": {
+        "x1": {
+          "augmentation_factor": 1,
+          "reported_as": "x1",
+          "mean_tour_length": 10.854838488888758,
+          "n_instances": 10000,
+          "seconds": 69.32902503013611,
+          "tours_from": "cache",
+          "mean_gurobi_length": 10.692389187812582,
+          "gap_percent": 1.5192984301519719,
+          "mean_per_instance_gap_percent": 1.5189880136367417
+        },
+        "x8": {
+          "augmentation_factor": 8,
+          "reported_as": "x9",
+          "mean_tour_length": 10.80671534739433,
+          "n_instances": 10000,
+          "seconds": 614.0429589748383,
+          "tours_from": "cache",
+          "mean_gurobi_length": 10.692389187812582,
+          "gap_percent": 1.069229314174791,
+          "mean_per_instance_gap_percent": 1.0701558326289313
+        },
+        "x32": {
+          "augmentation_factor": 32,
+          "reported_as": "x33",
+          "mean_tour_length": 10.802803269688463,
+          "n_instances": 10000,
+          "seconds": 2235.489460706711,
+          "tours_from": "cache",
+          "mean_gurobi_length": 10.692389187812582,
+          "gap_percent": 1.0326418159351425,
+          "mean_per_instance_gap_percent": 1.033810049265638
+        }
+      }
+    },
+    {
+      "label": "GREAT NB (ablation)",
+      "input_desc": "$c_{ij}$ only",
+      "initial_dim": 1,
+      "timestamp": "20260812_202159_4383",
+      "checkpoint": "ablation_models/TSP_TMAT_NB_cost/model_20260812_202159_4383_best.ckpt",
+      "results": {
+        "x1": {
+          "augmentation_factor": 1,
+          "reported_as": "x1",
+          "mean_tour_length": 10.883185123095455,
+          "n_instances": 10000,
+          "seconds": 73.26792025566101,
+          "tours_from": "cache",
+          "mean_gurobi_length": 10.692389187812582,
+          "gap_percent": 1.7844088157616511,
+          "mean_per_instance_gap_percent": 1.7860619882784912
+        },
+        "x8": {
+          "augmentation_factor": 8,
+          "reported_as": "x9",
+          "mean_tour_length": 10.819480726632472,
+          "n_instances": 10000,
+          "seconds": 611.6818523406982,
+          "tours_from": "cache",
+          "mean_gurobi_length": 10.692389187812582,
+          "gap_percent": 1.1886168431350486,
+          "mean_per_instance_gap_percent": 1.1895558429934747
+        },
+        "x32": {
+          "augmentation_factor": 32,
+          "reported_as": "x33",
+          "mean_tour_length": 10.811961919518657,
+          "n_instances": 10000,
+          "seconds": 2224.497267961502,
+          "tours_from": "cache",
+          "mean_gurobi_length": 10.692389187812582,
+          "gap_percent": 1.1182976003377032,
+          "mean_per_instance_gap_percent": 1.1197310740949684
+        }
+      }
+    }
+  ]
+}

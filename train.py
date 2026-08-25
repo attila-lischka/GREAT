@@ -43,7 +43,7 @@ def train_loop(
 def val_loop(model, val_loader, device, params):
     total_vloss = 0.0
     with torch.no_grad():
-        for vdata in val_loader:
+        for vdata in tqdm(val_loader):
             vdata.to(device)
 
             if params["task"] == "RL":
@@ -67,9 +67,7 @@ def val_loop(model, val_loader, device, params):
         return total_vloss.item()
 
 
-@hydra.main(
-    version_base=None, config_path=TRAIN_CONFIG_PATH, config_name="EUC_CVRP_matnet"
-)
+@hydra.main(version_base=None, config_path=TRAIN_CONFIG_PATH, config_name="ecvrp")
 def run(cfg: DictConfig):
     """
     This is to train a new model which will be saved later
@@ -158,7 +156,8 @@ def run(cfg: DictConfig):
         else:
             if val_loss < best_val_loss:
                 save_model(model, epoch, params, val_losses)
-                delete_old_model(old_best_epoch=best_epoch, params=params)
+                if epoch > 0:
+                    delete_old_model(old_best_epoch=best_epoch, params=params)
                 best_val_loss = val_loss
                 best_epoch = epoch
 
