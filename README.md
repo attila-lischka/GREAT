@@ -1,17 +1,21 @@
 # Graph Edge Attention Network (GREAT)
 
-This repository contains code to train novel neural architectures called Greaph Edge Attention Network (GREAT) to solve the Traveling Salesman Problem (TSP), Capacitated Vehicle Routing Problem (CVRP) and Orienteering Problem (OP) on different data distributions (Euclidean and asymmetric distances).
-For a detailed background, check our paper [A GREAT Architecture for Edge-Based Graph Problems Like TSP](https://arxiv.org/abs/2408.16717)
+This repository contains code to train novel neural architectures called Greaph Edge Attention Network (GREAT) to solve the Traveling Salesman Problem (TSP), Capacitated Vehicle Routing Problem (CVRP) and Orienteering Problem (OP) on different data distributions (Euclidean and asymmetric distances) as well as the Electric Vehicle Routing Problem (EVRP)
+For a detailed background, check our paper [GREAT: A graph edge attention network for the electric vehicle routing problem with asymmetric costs](https://www.sciencedirect.com/science/article/pii/S0968090X26006698)
 
 ```
-@misc{lischka2025greatarchitectureedgebasedgraph,
-      title={A GREAT Architecture for Edge-Based Graph Problems Like TSP},
-      author={Attila Lischka and Filip Rydin and Jiaming Wu and Morteza Haghir Chehreghani and Balázs Kulcsár},
-      year={2025},
-      eprint={2408.16717},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2408.16717},
+@article{LISCHKA2027106184,
+title = {GREAT: A graph edge attention network for the electric vehicle routing problem with asymmetric costs},
+journal = {Transportation Research Part C: Emerging Technologies},
+volume = {195},
+pages = {106184},
+year = {2027},
+issn = {0968-090X},
+doi = {https://doi.org/10.1016/j.trc.2026.106184},
+url = {https://www.sciencedirect.com/science/article/pii/S0968090X26006698},
+author = {Attila Lischka and Filip Rydin and Jiaming Wu and Morteza {Haghir Chehreghani} and Balázs Kulcsár},
+keywords = {Electric vehicle routing, Asymmetric vehicle routing, Graph neural networks, Reinforcement learning, Deep learning, Sustainable transportation},
+abstract = {Due to the ongoing electrification of transportation systems, energy-based routing problems such as the Electric Vehicle Routing Problem (EVRP) are becoming increasingly important. Compared to traditional routing problems based on Euclidean distances, the EVRP involves inherently asymmetric energy costs caused by road topology, including elevation changes and one-way streets. Due to regenerative braking, energy costs may even become negative on downhill segments. Existing learning-based routing approaches are typically based on graph neural networks (GNNs) or transformer architectures operating on Euclidean node coordinates, making them poorly suited for asymmetric, non-Euclidean edge-based metrics such as energy consumption. To address this limitation, we propose the Graph Edge Attention Network (GREAT), a novel GNN-related architecture that operates purely in edge space rather than on node coordinates, making it naturally compatible with asymmetric routing costs. Integrated into an end-to-end reinforcement learning framework, GREAT jointly optimizes routing and charging decisions for the EVRP. We train the model using real-world energy consumption data from San Francisco which is derived from physical road networks enriched with topological features, and evaluate generalization capabilities on datasets from San Francisco, Vienna, and Gothenburg. Across diverse battery sizes (15−40 kWh) and customer demand distributions, GREAT outperforms a strong HGS-based EVRP heuristic in most tested settings, achieving energy reductions of up to 8.78% while reducing runtime by a factor of 60. Moreover, we benchmark against a custom adaptive large neighborhood search (ALNS) that jointly optimizes routing and charging. While GREAT achieves competitive performance and a much faster runtime, we show that the ALNS can profit from a warm initialization by the GREAT solution and additionally improve performance. We further evaluate GREAT on standard (asymmetric) routing problems, including Traveling Salesman Problem, Capacitated Vehicle Routing Problem, and Orienteering Problem, where it achieves state-of-the-art performance among neural methods for non-Euclidean settings.}
 }
 ```
 
@@ -54,13 +58,13 @@ augmentation_factor: 8 # specifies by which factor data is augmented in the RL c
 matnet: false # use MatNet instead of GREAT layers
 ```
 
-Similarly, configs for OP and CVRP can be created.
+Similarly, configs for OP, CVRP and EVRP can be created.
 
 ## Trained Models
 
-We also provide trained models in the `final_models` folder. We provide models that have been trained using RL and can be used to directly construct TSP, CVRP and OP tours.
+We also provide trained models in the `final_models` folder. We provide models that have been trained using RL and can be used to directly construct TSP, CVRP, OP and EVRP tours.
 
-The RL models are located in `final_models/TSP_RL`, `final_models/CVRP_RL` and `final_models/OP_RL` and can be tested running the `benchmarking_RL.py` script by specifying the config of the desired model.
+The RL models are located in `final_models/TSP_RL`, `final_models/CVRP_RL` and `final_models/OP_RL` and can be tested running the `benchmarking_RL.py` script by specifying the config of the desired model. Similarly, `final_models/EVRP` can be tested using `benchmarking_EVRP.py`.
 We also provide the optimal or heuristic solutions to test datasets in these folders that were obtained using the Gurobi solver (TSP), [HGS](https://github.com/chkwon/PyHygese) (CVRP) and [EA4OP](https://github.com/gkobeaga/op-solver) (Euclidean OP).
 
 ## Visualize the RL learning process
